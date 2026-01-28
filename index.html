@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be Mine Forever?</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffb6c1;
+    text-align: center;
+    margin: 0;
+    overflow: hidden;
+}
+
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-100px); }
+}
+
+.screen {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    z-index: 2;
+}
+
+.screen.active { display: block; }
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.yes-btn { background: #4CAF50; color: white; }
+.no-btn { background: #f44336; color: white; position: relative; }
+
+img { max-width: 100%; margin-top: 10px; }
+audio { display: none; }
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<audio id="bg-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div id="intro" class="screen active">
+    <h2>I have something special to tell you 💖</h2>
+    <button class="yes-btn" onclick="nextScreen('trust')">Start</button>
+</div>
+
+<div id="trust" class="screen">
+    <h2>Do you trust me?</h2>
+    <button class="yes-btn" onclick="nextScreen('love')">Yes</button>
+    <button class="no-btn" onmouseover="runAway(event)">No</button>
+    <img id="trust-cat">
+</div>
+
+<div id="love" class="screen">
+    <h2>Do you love me?</h2>
+    <button class="yes-btn" onclick="nextScreen('ask')">Yes</button>
+    <button class="no-btn" onmouseover="runAway(event)">No</button>
+    <img id="love-cat">
+</div>
+
+<div id="ask" class="screen">
+    <h2>Will you be mine forever? 💍</h2>
+    <button class="yes-btn" onclick="nextScreen('letter')">Yes</button>
+    <button class="no-btn" onmouseover="runAway(event)">No</button>
+    <img id="ask-cat">
+</div>
+
+<div id="letter" class="screen">
+    <h2>My Dearest ❤️</h2>
+    <p>You make my life brighter every single day. I choose you — always.</p>
+    <button onclick="playMusic()">Play Music 🎵</button>
+</div>
+
+<script>
+let currentScreen = "intro";
+const sadCat = "https://media.giphy.com/media/3o7TKz9bX9v9KzJzXa/giphy.gif";
+
+function nextScreen(next) {
+    document.getElementById(currentScreen).classList.remove("active");
+    document.getElementById(next).classList.add("active");
+    currentScreen = next;
+}
+
+function runAway(event) {
+    const btn = event.target;
+    const img = document.getElementById(currentScreen + "-cat");
+    img.src = sadCat;
+
+    btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    btn.style.position = "absolute";
+}
+
+function playMusic() {
+    document.getElementById("bg-music").play();
+}
+
+for (let i = 0; i < 15; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.animationDelay = Math.random() * 6 + "s";
+    document.querySelector(".hearts").appendChild(heart);
+}
+</script>
+
+</body>
+</html>
